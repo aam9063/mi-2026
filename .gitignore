@@ -4,3 +4,8 @@ dist
 .taste-skill
 .unslop-anything
 .vercel
+
+# Vídeo: todo esto se genera
+video/out
+video/public
+video/src/ciudad.gen.js

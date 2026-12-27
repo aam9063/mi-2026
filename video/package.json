@@ -1,0 +1,21 @@
+{
+  "name": "mi-2026-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "node scripts/ciudad.mjs && python3 scripts/musica.py",
+    "fotos": "node scripts/render.mjs fotos",
+    "video": "node scripts/render.mjs video",
+    "gif": "sh scripts/gif.sh"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "three": "^0.188.0"
+  }
+}
