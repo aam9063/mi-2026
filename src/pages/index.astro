@@ -21,7 +21,7 @@ const all = await Promise.all(projects.map(async (p) => {
   const g = gh[p.repo], m = media[p.repo];
   const day = part(g.created, { day: 'numeric' }), month = part(g.created, { month: 'numeric' }) - 1;
   const poster = m?.video ? (await getImage({ src: img(m.img), format: 'webp' })).src : null;
-  return { ...p, ...g, web: g.web ?? p.web, id: p.repo.toLowerCase(), day, month, at: month + (day - 1) / 31, m, poster };
+  return { ...p, ...g, web: p.web ?? g.web, id: p.repo.toLowerCase(), day, month, at: month + (day - 1) / 31, m, poster };
 }));
 all.sort((a, b) => a.created.localeCompare(b.created));
 const months = names.map((long, i) => ({ long, short: long.slice(0, 3), items: all.filter((p) => p.month === i) }));

@@ -10,7 +10,7 @@ export const themes = {
 
 export const projects = [
   { repo: 'Training-Track', name: 'TrainingTrack', theme: 'deporte', text: 'Plataforma para entrenadores de running y atletas: planes, calendario, competiciones y actividad de Strava.' },
-  { repo: 'factu-scan', name: 'FactuScan', theme: 'empresa', text: 'Haces una foto a un albarán de mensajería hospitalaria, revisas los campos leídos y a fin de mes descargas el Excel.' },
+  { repo: 'factu-scan', name: 'FactuScan', web: false, theme: 'empresa', text: 'Haces una foto a un albarán de mensajería hospitalaria, revisas los campos leídos y a fin de mes descargas el Excel.' },
   { repo: 'CycloAI', name: 'CycloAI', theme: 'deporte', text: 'Planes de ciclismo, gimnasio y nutrición a partir de tus datos. Si un plan no pasa la validación, no se entrega.' },
   { repo: 'Shift-Rescue', more: 'Alguien avisa de que no puede ir a trabajar. El agente busca quién puede cubrir el turno, lo pregunta por WhatsApp y avisa al encargado cuando hace falta una decisión.', name: 'Shift Rescue', theme: 'empresa', text: 'Agente que cubre por WhatsApp las ausencias de última hora en negocios que trabajan por turnos.' },
   { repo: 'challenge-banana-candidate', name: 'Banana Bank', theme: 'ia', text: 'Mi solución a una prueba técnica: revisar y mejorar el asistente de un banco ficticio antes de su lanzamiento.' },
