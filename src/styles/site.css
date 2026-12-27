@@ -116,6 +116,14 @@ footer .lede { max-width: 27em; }
 footer ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block: 28px 56px; font-weight: 700; }
 footer li a { display: inline-block; padding-block: 8px; }
 footer li:first-child { margin-right: 12px; }
+.nan p { max-width: 20em; margin-bottom: 16px; font-weight: 500; text-wrap: pretty; }
+.nan a { display: inline-block; }
+.nan img { display: block; max-width: 100%; height: auto; }
+@media (min-width: 1000px) {
+  footer .wrap { display: grid; grid-template-columns: 1fr auto; column-gap: 64px; }
+  .nan { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 999px) { .nan { margin-bottom: 56px; } }
 
 @media (min-width: 760px) and (max-width: 1250px) { .line li:nth-child(3), .line li:nth-child(5), .line li:nth-child(8) { visibility: hidden; } }
 @media (max-width: 1180px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wide { grid-column: auto; } .wide .text { padding-right: 22px; min-height: 0; } .wide .text h3, .wide .text .meta { padding-right: 112px; } .corner { top: -36px; bottom: auto; right: 14px; max-width: 104px; max-height: 108px; } }
