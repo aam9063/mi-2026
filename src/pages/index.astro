@@ -1,0 +1,141 @@
+---
+import '../styles/site.css';
+import { Image, getImage } from 'astro:assets';
+import { projects, themes } from '../data/projects.mjs';
+import gh from '../data/github.json';
+
+const files = import.meta.glob('../assets/*.png', { eager: true, import: 'default' });
+const img = (n) => files[`../assets/${n}.png`];
+const mini = Object.fromEntries(Object.entries(import.meta.glob('../assets/edificios/*.webp', { eager: true, import: 'default' })).map(([k, v]) => [k.split('/').pop().replace('.webp', ''), v]));
+const media = {
+  'alicante-cli': { img: 'alicante', video: true }, 'Sonda': { img: 'sonda', video: true }, 'Pinza': { img: 'pinza', video: true },
+  'nan-auto': { img: 'nan-auto', video: true }, 'Radar-de-Pliegos': { img: 'radar', video: true }, 'trafico-cli': { img: 'trafico', video: true },
+  'hipoteca-cli': { img: 'hipoteca', video: true }, 'claude-wrapped': { img: 'claude-wrapped', video: true, tall: true },
+  'Shift-Rescue': { img: 'shift-rescue' }, 'firstshift': { img: 'firstshift' }, 'Lector-de-encuestas': { img: 'lector' },
+  'Dorsal': { img: 'dorsal' }, 'AI-Coach': { img: 'ai-coach' }, 'CycloAI': { img: 'cycloai' },
+};
+const names = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const part = (iso, o) => Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', ...o }).format(new Date(iso)));
+const all = await Promise.all(projects.map(async (p) => {
+  const g = gh[p.repo], m = media[p.repo];
+  const day = part(g.created, { day: 'numeric' }), month = part(g.created, { month: 'numeric' }) - 1;
+  const poster = m?.video ? (await getImage({ src: img(m.img), format: 'webp' })).src : null;
+  return { ...p, ...g, web: g.web ?? p.web, id: p.repo.toLowerCase(), day, month, at: month + (day - 1) / 31, m, poster };
+}));
+all.sort((a, b) => a.created.localeCompare(b.created));
+const months = names.map((long, i) => ({ long, short: long.slice(0, 3), items: all.filter((p) => p.month === i) }));
+const early = all.filter((p) => p.month < 8).length;
+const words = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco'];
+const data = all.map(({ id, name, at }) => ({ id, name, at }));
+const title = 'La ciudad que he construido en 2026 | Albert Alarcón';
+const desc = `${all.length} proyectos públicos de Albert Alarcón convertidos en los edificios de una ciudad en 3D que crece mes a mes.`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta name="theme-color" content="#a9d3ff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#proyectos">Ir a la lista de proyectos</a>
+    <header class="city" data-city>
+      <canvas data-canvas role="img" aria-label="Ciudad en 3D con un edificio por proyecto. Debajo tienes la misma información en una lista."></canvas>
+      <div class="sky">
+        <nav aria-label="Principal">
+          <a class="me" href="https://codewithalbert.netlify.app">Albert Alarcón</a>
+          <span><a href="#proyectos">Ver los proyectos</a><a href="https://github.com/aam9063">GitHub</a></span>
+        </nav>
+        <h1>La ciudad que he construido en 2026</h1>
+        <p class="lede">{all.length} proyectos, {all.length} edificios. Hasta el verano llevaba {words[early]}; los otros {all.length - early} llegaron desde finales de septiembre. <span data-hint>Pulsa uno para entrar.</span></p>
+      </div>
+      <p class="tag" data-tag hidden></p>
+      <div class="zoom" data-ui hidden>
+        <button type="button" data-zoom="1.4" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
+        <button type="button" data-zoom="0.714" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+      </div>
+      <div class="time" data-ui hidden>
+        <button type="button" data-play>Pausa</button>
+        <div class="line">
+          <input type="range" min="0" max="1000" value="0" data-range aria-label="Momento del año" />
+          <ol aria-hidden="true" data-months>{months.map((m) => <li style={`flex-grow:${0.7 + 0.5 * m.items.length}`}>{m.short}</li>)}</ol>
+        </div>
+        <output data-count></output>
+      </div>
+      <aside class="panel" data-panel hidden aria-label="Ficha del proyecto">
+        <div class="bar">
+          <button type="button" data-step="-1">Anterior</button>
+          <button type="button" data-step="1">Siguiente</button>
+          <button type="button" data-close>Cerrar</button>
+        </div>
+        {all.map((p) => (
+          <article data-project={p.id} hidden>
+            <h2 tabindex="-1">{p.name}</h2>
+            <p class="meta">{p.day} de {names[p.month]}{p.language && `, ${p.language}`}{p.state && `, ${p.state.toLowerCase()}`}</p>
+            <p>{p.more ?? p.text}</p>
+            {p.m?.video && <video class={p.m.tall ? 'tall' : undefined} controls muted loop playsinline preload="none" poster={p.poster} width={img(p.m.img).width} height={img(p.m.img).height} aria-label={`Demo de ${p.name}`}><source src={`/video/${p.m.img}.mp4`} type="video/mp4" /></video>}
+            {p.m && !p.m.video && <Image src={img(p.m.img)} alt={`Captura de ${p.name}`} widths={[480, 900]} sizes="(min-width: 760px) 400px, 100vw" loading="lazy" />}
+            <p class="go"><a class="btn" href={p.url}>Ver el repositorio</a>{p.web && <a href={p.web}>Abrir la web</a>}</p>
+          </article>
+        ))}
+      </aside>
+    </header>
+
+    <main>
+      <section id="proyectos" class="index" aria-labelledby="h-all">
+        <div class="wrap">
+          <h2 id="h-all">El callejero</h2>
+          <p class="lede">Todos los proyectos, empezando por los últimos. El color de cada tarjeta indica el tema.</p>
+          <div class="filters" role="group" aria-label="Filtrar por tema" data-filters hidden>
+            <button type="button" data-theme="" aria-pressed="true">Todos</button>
+            {Object.entries(themes).map(([k, v]) => <button type="button" data-theme={k} aria-pressed="false" class={`c-${k}`}>{v}</button>)}
+          </div>
+          <p class="status" role="status" data-status>{all.length} proyectos</p>
+          <ul class="cards">
+            {[...all].reverse().map((p) => (
+              <li id={p.id} data-theme={p.theme} class:list={['card', `c-${p.theme}`, { wide: p.m?.video }]}>
+                <a class="scene" href={`#${p.id}`} data-visit={p.id} tabindex="-1" aria-hidden="true">
+                  {p.m?.video && (
+                    <span class:list={['screen', { tall: p.m.tall }]}>
+                      <video muted loop playsinline preload="none" poster={p.poster} width={img(p.m.img).width} height={img(p.m.img).height} data-peek><source src={`/video/${p.m.img}.mp4`} type="video/mp4" /></video>
+                    </span>
+                  )}
+                  {mini[p.id] && <Image class="house" src={mini[p.id]} alt="" width={440} densities={[1, 1.6]} loading="lazy" />}
+                </a>
+                <div class="text">
+                  <h3>{p.name}</h3>
+                  <p class="meta">{p.day} de {names[p.month]}{p.language && `, ${p.language}`}{p.state && `, ${p.state.toLowerCase()}`}</p>
+                  <p>{p.text}</p>
+                  <p class="links"><a href={`#${p.id}`} data-visit={p.id} aria-label={`${p.m?.video ? 'Ver la demo' : 'Ver en la ciudad'}: ${p.name}`}>{p.m?.video ? 'Ver la demo' : 'Ver en la ciudad'}</a><a href={p.url} aria-label={`Repositorio de ${p.name}`}>Repositorio</a></p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="lede">Soy Albert Alarcón, desarrollador full-stack en Alicante. Busco tareas que la gente todavía hace a mano y construyo la herramienta que se encarga de ellas.</p>
+        <ul>
+          <li><a href="https://codewithalbert.netlify.app">Mi portfolio</a></li>
+          <li><a href="https://github.com/aam9063">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/albertalarcon-software-developer/">LinkedIn</a></li>
+          <li><a href="https://x.com/albertalarcon10">X</a></li>
+        </ul>
+        <p class="note">Las fechas son las de creación de cada repositorio en GitHub.</p>
+      </div>
+    </footer>
+    <script type="application/json" id="data" set:html={JSON.stringify(data)} />
+    <script>
+      import '../city/main.js';
+    </script>
+  </body>
+</html>
