@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import { Image, getImage } from 'astro:assets';
 import { projects, themes } from '../data/projects.mjs';
+import Red from '../components/Red.astro';
 import gh from '../data/github.json';
 
 const files = import.meta.glob('../assets/*.png', { eager: true, import: 'default' });
@@ -50,7 +51,7 @@ const desc = `${all.length} proyectos públicos de Albert Alarcón convertidos e
       <div class="sky">
         <nav aria-label="Principal">
           <a class="me" href="https://codewithalbert.netlify.app">Albert Alarcón</a>
-          <span><a href="#proyectos">Ver los proyectos</a><a href="https://github.com/aam9063">GitHub</a></span>
+          <span><a href="#proyectos">Ver los proyectos</a><Red red="github" /></span>
         </nav>
         <h1>La ciudad que he construido en 2026</h1>
         <p class="lede">{all.length} proyectos, {all.length} edificios. Hasta el verano llevaba {words[early]}; los otros {all.length - early} llegaron desde finales de septiembre. <span data-hint>Pulsa uno para entrar.</span></p>
@@ -128,9 +129,9 @@ const desc = `${all.length} proyectos públicos de Albert Alarcón convertidos e
         <p class="lede">Soy Albert Alarcón, desarrollador full-stack en Alicante. Busco tareas que la gente todavía hace a mano y construyo la herramienta que se encarga de ellas.</p>
         <ul>
           <li><a href="https://codewithalbert.netlify.app">Mi portfolio</a></li>
-          <li><a href="https://github.com/aam9063">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/albertalarcon-software-developer/">LinkedIn</a></li>
-          <li><a href="https://x.com/albertalarcon10">X</a></li>
+          <li><Red red="github" /></li>
+          <li><Red red="linkedin" /></li>
+          <li><Red red="x" /></li>
         </ul>
         <p class="note">Las fechas son las de creación de cada repositorio en GitHub.</p>
       </div>
