@@ -13,7 +13,7 @@ const media = {
   'nan-auto': { img: 'nan-auto', video: true }, 'Radar-de-Pliegos': { img: 'radar', video: true }, 'trafico-cli': { img: 'trafico', video: true },
   'hipoteca-cli': { img: 'hipoteca', video: true }, 'claude-wrapped': { img: 'claude-wrapped', video: true, tall: true },
   'Shift-Rescue': { img: 'shift-rescue' }, 'firstshift': { img: 'firstshift' }, 'Lector-de-encuestas': { img: 'lector', zoom: 'scale: 1.9; transform-origin: 50% 0' },
-  'Dorsal': { img: 'dorsal' }, 'AI-Coach': { img: 'ai-coach' }, 'CycloAI': { img: 'cycloai', zoom: 'scale: 1.6; transform-origin: 50% 62%; object-position: 50% 0' },
+  'Dorsal': { img: 'dorsal', video: true }, 'AI-Coach': { img: 'ai-coach' }, 'CycloAI': { img: 'cycloai', zoom: 'scale: 1.6; transform-origin: 50% 62%; object-position: 50% 0' },
 };
 const names = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const part = (iso, o) => Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', ...o }).format(new Date(iso)));
@@ -115,7 +115,7 @@ const desc = `${all.length} proyectos públicos de Albert Alarcón convertidos e
                   <h3>{p.name}</h3>
                   <p class="meta">{p.day} de {names[p.month]}{p.language && `, ${p.language}`}{p.state && `, ${p.state.toLowerCase()}`}</p>
                   <p>{p.text}</p>
-                  <p class="links"><a href={`#${p.id}`} data-visit={p.id} aria-label={`${p.m?.video ? 'Ver la demo' : 'Ver en la ciudad'}: ${p.name}`}>{p.m?.video ? 'Ver la demo' : 'Ver en la ciudad'}</a><a href={p.url} aria-label={`Repositorio de ${p.name}`}>Repositorio</a></p>
+                  <p class="links"><a href={`#${p.id}`} data-visit={p.id} aria-label={`${p.m?.video ? 'Ver la demo' : 'Ver en la ciudad'}: ${p.name}`}>{p.m?.video ? 'Ver la demo' : 'Ver en la ciudad'}</a><a href={p.url} aria-label={`Repositorio de ${p.name}`}>Repositorio</a>{p.web && <a href={p.web} aria-label={`Abrir la web de ${p.name}`}>Abrir la web</a>}</p>
                 </div>
               </li>
             ))}
