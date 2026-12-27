@@ -106,5 +106,5 @@ boot().catch((err) => {
   console.warn('La ciudad 3D no se puede mostrar:', err);
   root.classList.add('flat'); $('[data-hint]').textContent = 'Tu navegador no puede mostrar la ciudad en 3D, pero tienes todos los proyectos en la lista.';
   for (const a of $$('.links [data-visit]')) a.hidden = true;
-  for (const a of $$('.scene')) a.removeAttribute('href');
+  for (const a of $$('.scene, .screen')) a.removeAttribute('href');
 });

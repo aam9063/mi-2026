@@ -11,8 +11,8 @@ const media = {
   'alicante-cli': { img: 'alicante', video: true }, 'Sonda': { img: 'sonda', video: true }, 'Pinza': { img: 'pinza', video: true },
   'nan-auto': { img: 'nan-auto', video: true }, 'Radar-de-Pliegos': { img: 'radar', video: true }, 'trafico-cli': { img: 'trafico', video: true },
   'hipoteca-cli': { img: 'hipoteca', video: true }, 'claude-wrapped': { img: 'claude-wrapped', video: true, tall: true },
-  'Shift-Rescue': { img: 'shift-rescue' }, 'firstshift': { img: 'firstshift' }, 'Lector-de-encuestas': { img: 'lector' },
-  'Dorsal': { img: 'dorsal' }, 'AI-Coach': { img: 'ai-coach' }, 'CycloAI': { img: 'cycloai' },
+  'Shift-Rescue': { img: 'shift-rescue' }, 'firstshift': { img: 'firstshift' }, 'Lector-de-encuestas': { img: 'lector', zoom: 'scale: 1.9; transform-origin: 50% 0' },
+  'Dorsal': { img: 'dorsal' }, 'AI-Coach': { img: 'ai-coach' }, 'CycloAI': { img: 'cycloai', zoom: 'scale: 1.6; transform-origin: 50% 62%; object-position: 50% 0' },
 };
 const names = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const part = (iso, o) => Number(new Intl.DateTimeFormat('en', { timeZone: 'Europe/Madrid', ...o }).format(new Date(iso)));
@@ -99,16 +99,18 @@ const desc = `${all.length} proyectos públicos de Albert Alarcón convertidos e
           <p class="status" role="status" data-status>{all.length} proyectos</p>
           <ul class="cards">
             {[...all].reverse().map((p) => (
-              <li id={p.id} data-theme={p.theme} class:list={['card', `c-${p.theme}`, { wide: p.m?.video }]}>
-                <a class="scene" href={`#${p.id}`} data-visit={p.id} tabindex="-1" aria-hidden="true">
-                  {p.m?.video && (
-                    <span class:list={['screen', { tall: p.m.tall }]}>
-                      <video muted loop playsinline preload="none" poster={p.poster} width={img(p.m.img).width} height={img(p.m.img).height} data-peek><source src={`/video/${p.m.img}.mp4`} type="video/mp4" /></video>
-                    </span>
-                  )}
-                  {mini[p.id] && <Image class="house" src={mini[p.id]} alt="" width={440} densities={[1, 1.6]} loading="lazy" />}
-                </a>
+              <li id={p.id} data-theme={p.theme} class:list={['card', `c-${p.theme}`, { wide: p.m }]}>
+                {p.m ? (
+                  <a class="screen" href={`#${p.id}`} data-visit={p.id} tabindex="-1" aria-hidden="true">
+                    {p.m.video
+                      ? <video class:list={{ tall: p.m.tall }} muted loop playsinline preload="none" poster={p.poster} width={img(p.m.img).width} height={img(p.m.img).height} data-peek><source src={`/video/${p.m.img}.mp4`} type="video/mp4" /></video>
+                      : <Image src={img(p.m.img)} alt="" widths={[480, 760, 1200]} sizes="(min-width: 1180px) 630px, (min-width: 760px) 50vw, 100vw" loading="lazy" style={p.m.zoom} />}
+                  </a>
+                ) : (
+                  <a class="scene" href={`#${p.id}`} data-visit={p.id} tabindex="-1" aria-hidden="true"><Image class="house" src={mini[p.id]} alt="" width={440} densities={[1, 1.6]} loading="lazy" /></a>
+                )}
                 <div class="text">
+                  {p.m && <Image class="corner" src={mini[p.id]} alt="" width={240} densities={[1, 2]} loading="lazy" />}
                   <h3>{p.name}</h3>
                   <p class="meta">{p.day} de {names[p.month]}{p.language && `, ${p.language}`}{p.state && `, ${p.state.toLowerCase()}`}</p>
                   <p>{p.text}</p>

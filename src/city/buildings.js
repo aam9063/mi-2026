@@ -6,11 +6,11 @@ const tree = (k, x, z, s = 1) => k.cyl(0.16 * s, 0.2 * s, 1 * s, C.brown, x, 0.3
 const spin = (axis, v) => (g, t) => { g.rotation[axis] = t * v; };
 
 export const plots = {
-  'energy-ops-hub': [0, 0], 'radar-de-pliegos': [1, 0], 'nan-auto': [2, 0], 'sonda': [3, 0], 'agentlog-review': [4, 0],
-  'consultor-lcsp': [0, 1], 'factory-kit': [1, 1], 'trafico-cli': [2, 1], 'lector-de-encuestas': [3, 1], 'challenge-banana-candidate': [4, 1],
-  'ai-coach': [0, 2], 'cycloai': [1, 2], 'claude-wrapped': [2, 2], 'firstshift': [3, 2], 'nan-usage': [4, 2],
+  'energy-ops-hub': [0, 0], 'radar-de-pliegos': [1, 0], 'nan-auto': [2, 0], 'sonda': [3, 0], 'challenge-banana-candidate': [4, 0],
+  'consultor-lcsp': [0, 1], 'factory-kit': [1, 1], 'trafico-cli': [2, 1], 'lector-de-encuestas': [3, 1],
+  'ai-coach': [0, 2], 'cycloai': [1, 2], 'claude-wrapped': [2, 2], 'firstshift': [3, 2],
   'abliterated-whatsapp-bot': [0, 3], 'factu-scan': [1, 3], 'shift-rescue': [2, 3], 'hipoteca-cli': [3, 3],
-  'dorsal': [0, 4], 'training-track': [1, 4], 'alicante-cli': [2, 4], 'pinza': [3, 4], 'iberdrola-cli': [4, 4],
+  'dorsal': [0, 4], 'training-track': [1, 4], 'alicante-cli': [2, 4], 'pinza': [3, 4], 'nan-usage': [4, 4],
 };
 
 export const buildings = {
@@ -75,16 +75,6 @@ export const buildings = {
     k.sign('FirstShift', { w: 5.6, h: 1.2, y: 2.3, z: 3.1, bg: C.canary, fg: C.ink });
     k.cyl(2.7, 2.5, 0.8, C.brown, 0, 4.2, -0.4).cyl(2.9, 2.9, 0.35, C.green, 0, 5, -0.4).cyl(2.75, 2.75, 0.7, '#7a3b2a', 0, 5.35, -0.4).box(4.5, 0.25, 4.5, C.canary, 0, 6.05, -0.4, 0.5).cyl(2.7, 2.7, 0.35, C.coral, 0, 6.3, -0.4).dome(2.75, '#e39a4f', 0, 6.65, -0.4);
     for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 0.5 + (i % 4) * 0.5; k.ball(0.13, C.cream, Math.cos(a) * r, 6.65 + Math.sqrt(7.6 - r * r), -0.4 + Math.sin(a) * r); }
-  },
-  'agentlog-review'(k) {
-    for (let f = 0; f < 4; f++) {
-      k.box(6, 0.3, 5.4, C.steel, -0.6, 0.3 + f * 2.2, 0);
-      if (f < 3) for (const x of [-3.3, -0.6, 2.1]) for (const z of [-2.4, 2.4]) k.box(0.3, 2, 0.3, C.steel, x, 0.6 + f * 2.2, z);
-    }
-    k.box(5.4, 1.9, 4.6, C.canary, -0.6, 0.6, 0).box(2.6, 1.9, 4.6, C.canary, -2, 2.8, 0);
-    k.sign('Agentlog', { w: 5, h: 1.2, x: -0.6, y: 1, z: 2.75 });
-    k.box(0.6, 13, 0.6, C.coral, 3.6, 0.3, -2.8);
-    k.sub(3.6, 13, -2.8, (s) => s.box(10, 0.45, 0.45, C.coral, -2.8, 0, 0).box(1.4, 1, 0.9, C.ink, 1.6, -0.6, 0).box(0.9, 1.1, 0.9, C.white, 0, -1.1, 0).box(0.08, 4, 0.08, C.ink, -6.4, -4, 0).box(1.3, 0.8, 1.3, C.canary, -6.4, -4.7, 0), (g, t) => { g.rotation.y = 0.25 + Math.sin(t * 0.35) * 0.5; });
   },
   'hipoteca-cli'(k) {
     k.box(9, 0.2, 9, C.green, 0, 0.3, 0).box(5.6, 3.4, 5, C.white, 0, 0.4, -0.6).windows(5.6, 2.4, 5, 0, 0.9, -0.6, 3, 1, C.blue).roof(6.8, 3, 5.8, C.coral, 0, 3.8, -0.6);
@@ -167,14 +157,6 @@ export const buildings = {
     k.box(0.5, 4.2, 0.5, C.coral, -3.6, 0.3, 3).box(0.5, 4.2, 0.5, C.coral, 3.6, 0.3, 3).box(7.7, 1.1, 0.6, C.coral, 0, 4.2, 3);
     for (let i = 0; i < 14; i++) for (let j = 0; j < 2; j++) k.box(0.5, 0.42, 0.1, (i + j) % 2 ? C.white : C.ink, -3.25 + i * 0.5, 4.3 + j * 0.42, 3.3);
   },
-  'iberdrola-cli'(k) {
-    k.box(9, 0.25, 9, '#2f55d4', 0, 0.3, 0);
-    for (let i = 0; i < 8; i++) k.box(9, 0.27, 0.05, '#6f8cf0', 0, 0.3, -3.9 + i * 1.12).box(0.05, 0.27, 9, '#6f8cf0', -3.9 + i * 1.12, 0.3, 0);
-    const line = (w, d, x, z) => k.box(w, 0.32, d, C.white, x, 0.3, z);
-    line(6, 0.16, 0, -3); line(6, 0.16, 0, 1.4); line(0.16, 4.4, -3, -0.8); line(0.16, 4.4, 3, -0.8); line(3, 0.16, -1.5, -0.8); line(0.16, 2.2, 0, -1.9);
-    for (const [x, z] of [[-3, -3], [3, -3], [-3, 1.4], [3, 1.4]]) k.cyl(0.05, 0.05, 1.8, C.white, x, 0.4, z, 6).box(0.5, 0.35, 0.06, C.coral, x + 0.28, 1.8, z);
-    k.sign('iberdrola-cli', { w: 6, h: 1.1, y: 1.3, z: 3.7, bg: C.canary, fg: C.ink }).box(0.2, 1.4, 0.2, C.ink, -2, 0.3, 3.6).box(0.2, 1.4, 0.2, C.ink, 2, 0.3, 3.6);
-  },
   'abliterated-whatsapp-bot'(k) {
     k.box(7, 4, 6, C.slate, 0, 0.3, -0.4).windows(7, 2.6, 6, 0, 0.6, -0.4, 4, 1, C.canary).box(7.4, 0.4, 6.4, C.green, 0, 4.3, -0.4);
     k.sign('colega-bot', { w: 5.6, h: 1.2, y: 2.8, z: 2.75, bg: C.green, fg: C.ink });
@@ -208,12 +190,32 @@ export const buildings = {
   },
 };
 
-// La parcela libre es un parque, no un proyecto.
-export const parkPlot = [4, 3];
-export function park(k) {
-  k.box(10, 0.3, 10, C.pale).box(9, 0.1, 9, C.green, 0, 0.3, 0).box(9, 0.12, 1.5, C.cream, 0, 0.3, 0).box(1.5, 0.13, 9, C.cream, 0, 0.3, 0);
+// Las tres parcelas libres, junto a las vías, son un parque: ninguna es un proyecto.
+const base = (k) => k.box(10, 0.3, 10, C.pale).box(9, 0.1, 9, C.green, 0, 0.3, 0);
+function plaza(k) {
+  base(k).box(9, 0.12, 1.5, C.cream, 0, 0.3, 0).box(1.5, 0.13, 9, C.cream, 0, 0.3, 0);
   k.cyl(2.5, 2.6, 0.8, C.white, 0, 0.3, 0, 40).cyl(2.1, 2.1, 0.06, C.blue, 0, 1.1, 0, 40).cyl(0.3, 0.4, 1.9, C.white, 0, 1.1, 0, 16).cyl(1.1, 0.5, 0.4, C.white, 0, 2.7, 0, 28).cyl(0.9, 0.9, 0.06, C.blue, 0, 3.1, 0, 28);
   for (const [x, z] of [[-3.2, -3.2], [3.2, -3.2], [-3.2, 3.2], [3.2, 3.2]]) tree(k, x, z, 1.15);
   for (const [x, z] of [[-3.4, 1.4], [3.4, -1.4]]) k.box(1.8, 0.2, 0.6, C.brown, x, 0.8, z).box(0.2, 0.4, 0.5, C.ink, x - 0.6, 0.4, z).box(0.2, 0.4, 0.5, C.ink, x + 0.6, 0.4, z);
   for (let i = 0; i < 8; i++) k.sub(0, 3.2, 0, (s) => s.ball(0.17, C.sky, 0, 0, 0), (g, t) => { const u = (t * 0.7 + i / 8) % 1, a = i * 2.4; g.position.set(Math.cos(a) * u * 1.7, 3.2 + 3.4 * u - 5 * u * u, Math.sin(a) * u * 1.7); });
 }
+function cancha(k) {
+  base(k).box(6, 0.12, 8, C.coral, 0, 0.3, 0);
+  const line = (w, d, x, z) => k.box(w, 0.15, d, C.white, x, 0.3, z);
+  line(5.4, 0.14, 0, -3.7); line(5.4, 0.14, 0, 3.7); line(0.14, 7.5, -2.7, 0); line(0.14, 7.5, 2.7, 0); line(5.4, 0.14, 0, 0);
+  for (const e of [-1, 1]) {
+    line(2.2, 0.14, 0, e * 2); line(0.14, 1.7, -1.1, e * 2.85); line(0.14, 1.7, 1.1, e * 2.85);
+    k.cyl(0.12, 0.12, 3, C.ink, 0, 0.3, e * 4.1, 8).box(1.7, 1.1, 0.12, C.white, 0, 2.7, e * 3.9).geo(new THREE.TorusGeometry(0.34, 0.06, 6, 20), C.canary, 0, 2.9, e * 3.45, Math.PI / 2);
+  }
+  tree(k, -3.9, -3.6); tree(k, 3.9, 3.4, 1.1); tree(k, 3.9, -1, 0.9); tree(k, -3.9, 1.8, 0.9);
+  k.sub(0, 0.75, 0, (s) => s.ball(0.32, C.canary, 0, 0, 0), (g, t) => { const u = (t * 0.32) % 2, v = u < 1 ? u : 2 - u; g.position.set(Math.sin(t * 0.6) * 1.2, 0.75 + Math.abs(Math.sin(u * Math.PI * 3)) * 1.3, -2.6 + v * 5.2); });
+}
+function jardin(k) {
+  base(k).box(1.4, 0.12, 9, C.cream, -1.6, 0.3, 0);
+  k.cyl(2, 2.1, 0.14, C.white, 1.9, 0.3, 1.7, 36).cyl(1.75, 1.75, 0.17, C.blue, 1.9, 0.3, 1.7, 36);
+  for (const [x, z, e] of [[-3.7, -3.4, 1.3], [-3.6, 0, 1], [-3.7, 3.3, 1.2], [0.6, -3.7, 1], [3.7, -3.5, 1.3], [3.8, -0.7, 0.9]]) tree(k, x, z, e);
+  k.cyl(0.9, 0.9, 0.12, C.white, 1.7, 1.1, -2, 24).cyl(0.1, 0.1, 2.6, C.ink, 1.7, 0.4, -2, 8).geo(new THREE.ConeGeometry(1.6, 0.9, 8), C.coral, 1.7, 3.2, -2);
+  for (const x of [0.5, 2.9]) k.cyl(0.3, 0.3, 0.5, C.ink, x, 0.4, -2, 12);
+  k.sub(1.9, 0.62, 1.7, (s) => s.ball(0.3, C.white, 0, 0, 0, 0.7).ball(0.16, C.white, 0.28, 0.3, 0).box(0.16, 0.07, 0.09, C.coral, 0.46, 0.28, 0), (g, t) => { const a = t * 0.35; g.position.set(1.9 + Math.cos(a), 0.6, 1.7 + Math.sin(a)); g.rotation.y = -a - Math.PI / 2; });
+}
+export const parks = [[cancha, [4, 1]], [plaza, [4, 2]], [jardin, [4, 3]]];

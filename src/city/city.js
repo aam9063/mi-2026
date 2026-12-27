@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { C, Kit, mat } from './kit.js';
-import { buildings, plots, park, parkPlot } from './buildings.js';
+import { buildings, plots, parks } from './buildings.js';
 
 const PITCH = 14, HALF = 2 * PITCH + 7, STRIP = 7.6, SEA = 7, CENTER = new THREE.Vector3(6, 0, 6);
 const at = (id) => { const [i, j] = plots[id]; return [(i - 2) * PITCH, (j - 2) * PITCH]; };
@@ -65,7 +65,7 @@ export function createCity(canvas, projects, { still = false, onHover, onPick, o
   });
   extra(-12, 24, -20, (k) => { k.ball(3.4, C.coral, 0, 0, 0, 1.12); for (let i = 0; i < 6; i++) k.geo(new THREE.TorusGeometry(3.42, 0.16, 6, 40), C.canary, 0, 0, 0, 0, (i * Math.PI) / 6); k.cyl(1.4, 0.7, 1.2, C.canary, 0, -4.5, 0).box(1.5, 1.1, 1.5, C.brown, 0, -6.6, 0); for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) k.box(0.07, 1.4, 0.07, C.ink, a * 0.65, -5.6, b * 0.65); }, (g, t) => { g.position.set(-14 + Math.sin(t * 0.09) * 9, 25 + Math.sin(t * 0.5) * 0.8, -24 + Math.cos(t * 0.07) * 5); });
 
-  extra((parkPlot[0] - 2) * PITCH, 0, (parkPlot[1] - 2) * PITCH, park);
+  for (const [build, [i, j]] of parks) extra((i - 2) * PITCH, 0, (j - 2) * PITCH, build);
   const items = projects.map((p) => {
     const [x, z] = at(p.id), k = new Kit();
     k.box(10, 0.3, 10, C.pale); buildings[p.id](k); k.finish(); k.group.position.set(x, 0, z); scene.add(k.group);
