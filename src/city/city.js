@@ -81,7 +81,7 @@ export function createCity(canvas, projects, { still = false, onHover, onPick, o
   const right = () => new THREE.Vector3(Math.cos(az), 0, -Math.sin(az)), fwd = () => new THREE.Vector3(-Math.sin(az), 0, -Math.cos(az));
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false);
-    const a = W / H; view = Math.max(99, (a < 1 ? 104 : 138) / a); if (selected) frameOn(byId[selected]); dirty = true;
+    const a = W / H; view = innerWidth < 760 ? Math.max(86, 104 / a) : Math.max(99, (a < 1 ? 104 : 138) / a); if (selected) frameOn(byId[selected]); dirty = true;
   }
   const frameOn = (i) => { goal.set(i.x, i.top * 0.42, i.z); zoomGoal = view / Math.max(W / H < 1.3 ? 25 : 22, i.top * 1.9 + 8); };
   function place() {

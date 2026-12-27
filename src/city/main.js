@@ -47,7 +47,7 @@ function setPlaying(v) { playing = v; play.textContent = v ? 'Pausa' : u >= 1 ? 
 function finish() { u = 1; setPlaying(false); paint(); }
 
 function room() {
-  if (!open) return city.offset(innerWidth < 760 ? 0 : Math.min(150, innerWidth * 0.085), innerWidth < 760 ? -44 : 14);
+  if (!open) return city.offset(innerWidth < 760 ? 0 : Math.min(150, innerWidth * 0.085), innerWidth < 760 ? 0 : 14);
   // En móvil el lienzo ya se reduce al hueco que deja la ficha.
   innerWidth < 760 ? city.offset(0, 0) : city.offset(-panel.offsetWidth / 2, 0);
 }
@@ -82,7 +82,7 @@ async function boot() {
     onPick: (id) => { if (id || open) show(id, { focus: Boolean(id) }); },
     onFrame(dt) {
       if (playing) { u = Math.min(1, u + dt / SECONDS); city.swing(0.42 * (1 - u) ** 2); paint(); if (u >= 1) finish(); }
-      if (hovered && !tag.hidden) { const [x, y] = city.project(hovered); tag.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; }
+      if (hovered && !tag.hidden) { const [x, y] = city.project(hovered); tag.style.transform = `translate(${x}px, ${y + $('[data-canvas]').offsetTop}px) translate(-50%, -100%)`; }
     },
   });
   for (const e of $$('[data-ui]')) e.hidden = false;
