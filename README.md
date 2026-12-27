@@ -1,6 +1,6 @@
 # Mi 2026
 
-Los proyectos públicos que Albert Alarcón ha creado en 2026, convertidos en una ciudad en 3D que se construye mes a mes. Hecha con Astro y three.js.
+Los proyectos públicos que Albert Alarcón ha creado en 2026, convertidos en una ciudad en 3D que se construye mes a mes y que puedes girar, acercar y ver de día, al atardecer o de noche. Hecha con Astro y three.js.
 
 - `npm install` y `npm run dev` para verla en local.
 - `npm run build` genera la web en `dist/`.

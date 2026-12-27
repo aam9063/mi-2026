@@ -6,12 +6,12 @@ export const C = {
   canary: '#ffdc5e', cream: '#fff3cf', green: '#79cf74', leaf: '#4fae62', coral: '#ff6846', slate: '#5f6fc4',
   pale: '#dfe9fb', brown: '#b9794a', steel: '#9fb0dd', night: '#111a63',
 };
-export const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-export const glow = new THREE.MeshBasicMaterial({ vertexColors: true });
+export const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72 });
+export const lit = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, emissive: '#ffb84d', emissiveIntensity: 0 });
 
 // Acumula piezas de colores y las funde en una sola malla.
 export class Kit {
-  constructor() { this.parts = []; this.group = new THREE.Group(); this.ticks = []; }
+  constructor() { this.parts = []; this.panes = []; this.group = new THREE.Group(); this.ticks = []; }
   geo(g, color, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
     g = g.index ? g.toNonIndexed() : g;
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
@@ -38,13 +38,13 @@ export class Kit {
     const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false });
     return this.geo(g, color, x, y, z, 0, ry);
   }
-  // Ventanas en las dos caras visibles de un bloque w x h x d centrado en x, z.
+  // Ventanas en las cuatro caras de un bloque w x h x d centrado en x, z. Van en su propia malla para poder encenderlas de noche.
   windows(w, h, d, x, y, z, cols, rows, color = C.ink, sides = 'zx') {
     for (const s of sides) {
       const L = s === 'z' ? w : d, cw = L / cols, rh = h / rows;
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
         const a = -L / 2 + cw * (i + 0.5), b = y + rh * (j + 0.5) - rh * 0.28;
-        s === 'z' ? this.box(cw * 0.56, rh * 0.56, 0.1, color, x + a, b, z + d / 2) : this.box(0.1, rh * 0.56, cw * 0.56, color, x + w / 2, b, z + a);
+        for (const e of [1, -1]) { s === 'z' ? this.box(cw * 0.56, rh * 0.56, 0.1, color, x + a, b, z + e * d / 2) : this.box(0.1, rh * 0.56, cw * 0.56, color, x + e * w / 2, b, z + a); this.panes.push(this.parts.pop()); }
       }
     }
     return this;
@@ -73,6 +73,7 @@ export class Kit {
     if (this.parts.length) {
       const m = new THREE.Mesh(mergeGeometries(this.parts), mat); m.castShadow = m.receiveShadow = true; this.group.add(m); this.parts = [];
     }
+    if (this.panes.length) { const m = new THREE.Mesh(mergeGeometries(this.panes), lit); m.receiveShadow = true; this.group.add(m); this.panes = []; }
     return this;
   }
 }

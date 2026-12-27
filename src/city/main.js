@@ -46,16 +46,18 @@ function paint() {
 function setPlaying(v) { playing = v; play.textContent = v ? 'Pausa' : u >= 1 ? 'Construir otra vez' : 'Seguir'; }
 function finish() { u = 1; setPlaying(false); paint(); }
 
-function room() {
-  if (!open) return city.offset(innerWidth < 760 ? 0 : Math.min(150, innerWidth * 0.085), innerWidth < 760 ? 0 : 14);
-  // En móvil el lienzo ya se reduce al hueco que deja la ficha.
-  innerWidth < 760 ? city.offset(0, 0) : city.offset(-panel.offsetWidth / 2, 0);
+// Hueco libre para la ciudad: lo que dejan el texto y los mandos, o la ficha si está abierta
+function gap() {
+  const small = innerWidth < 760, H = root.clientHeight, W = root.clientWidth;
+  if (open) return small ? { top: 0, right: 0, bottom: 0, left: 0 } : { top: 0, right: panel.offsetWidth, bottom: 0, left: 0 };
+  return small ? { top: $('.sky').offsetHeight + 4, right: 10, bottom: H - $('.light').offsetTop + 4, left: 10 } : { top: 24, right: W * 0.05, bottom: 112, left: W * (W < 1200 ? 0.31 : 0.2) };
 }
+const room = () => city.room(gap());
 function show(id, { push = true, focus = true } = {}) {
   const p = projects.find((x) => x.id === id);
   for (const v of $$('video', panel)) v.pause();
   if (!p) {
-    open = null; panel.hidden = true; root.classList.remove('is-open'); city.home(); room();
+    open = null; panel.hidden = true; root.classList.remove('is-open'); city.home(gap());
     if (push && location.hash) history.pushState(null, '', location.pathname + location.search);
     if (focus) (opener?.isConnected ? opener : range).focus({ preventScroll: true });
     return;
@@ -66,7 +68,7 @@ function show(id, { push = true, focus = true } = {}) {
   for (const a of $$('article', panel)) a.hidden = a.dataset.project !== id;
   const a = $(`[data-project="${id}"]`, panel); if (focus) $('h2', a).focus({ preventScroll: true });
   const v = $('video', a); if (v && !still) v.play().catch(() => {});
-  city.focus(id); room(); tag.hidden = true;
+  city.focus(id, gap()); tag.hidden = true;
   if (push) history.pushState(null, '', `${location.pathname}${location.search}#${id}`);
 }
 const step = (n) => { const i = projects.findIndex((p) => p.id === open); show(projects[(i + n + projects.length) % projects.length].id, { focus: false }); };
@@ -81,8 +83,8 @@ async function boot() {
     onHover(p) { hovered = p; if (!p || open === p.id) tag.hidden = true; else { tag.textContent = p.name; tag.hidden = false; } },
     onPick: (id) => { if (id || open) show(id, { focus: Boolean(id) }); },
     onFrame(dt) {
-      if (playing) { u = Math.min(1, u + dt / SECONDS); city.swing(0.42 * (1 - u) ** 2); paint(); if (u >= 1) finish(); }
-      if (hovered && !tag.hidden) { const [x, y] = city.project(hovered); tag.style.transform = `translate(${x}px, ${y + $('[data-canvas]').offsetTop}px) translate(-50%, -100%)`; }
+      if (playing) { u = Math.min(1, u + dt / SECONDS); city.swing(0.6 * (1 - u) ** 2); paint(); if (u >= 1) finish(); }
+      if (hovered && !tag.hidden) { const [x, y] = city.project(hovered); tag.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; }
     },
   });
   for (const e of $$('[data-ui]')) e.hidden = false;
@@ -94,6 +96,9 @@ async function boot() {
   play.addEventListener('click', () => { if (playing) return setPlaying(false); if (u >= 1) { if (open) show(null, { focus: false }); u = 0; } still ? finish() : setPlaying(true); });
   range.addEventListener('input', () => { setPlaying(false); u = range.value / 1000; setPlaying(false); paint(); });
   for (const b of $$('[data-zoom]')) b.addEventListener('click', () => city.zoom(Number(b.dataset.zoom)));
+  for (const b of $$('.light button')) b.addEventListener('click', () => {
+    city.light(b.value); root.dataset.light = b.value; for (const o of $$('.light button')) o.setAttribute('aria-pressed', String(o === b));
+  });
   for (const b of $$('[data-step]')) b.addEventListener('click', () => step(Number(b.dataset.step)));
   $('[data-close]').addEventListener('click', () => show(null));
   addEventListener('keydown', (e) => { if (open && e.key === 'Escape') show(null); });

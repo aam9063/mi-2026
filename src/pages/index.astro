@@ -61,12 +61,15 @@ const desc = `${all.length} proyectos públicos de Albert Alarcón convertidos e
           <span><a href="#proyectos">Ver los proyectos</a><Red red="github" /></span>
         </nav>
         <h1>La ciudad que he construido en 2026</h1>
-        <p class="lede">{all.length} proyectos, {all.length} edificios. Hasta el verano llevaba {words[early]}; los otros {all.length - early} llegaron desde finales de septiembre. <span data-hint>Pulsa uno para entrar.</span></p>
+        <p class="lede">{all.length} proyectos, {all.length} edificios. Hasta el verano llevaba {words[early]}; los otros {all.length - early} llegaron desde finales de septiembre. <span data-hint>Arrastra para girar la ciudad y pulsa un edificio para entrar.</span></p>
       </div>
       <p class="tag" data-tag hidden></p>
       <div class="zoom" data-ui hidden>
         <button type="button" data-zoom="1.4" aria-label="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
         <button type="button" data-zoom="0.714" aria-label="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+      </div>
+      <div class="light" data-ui hidden role="group" aria-label="Momento del día">
+        <button type="button" value="dia" aria-pressed="true">Día</button><button type="button" value="tarde" aria-pressed="false">Atardecer</button><button type="button" value="noche" aria-pressed="false">Noche</button>
       </div>
       <div class="time" data-ui hidden>
         <button type="button" data-play>Pausa</button>
